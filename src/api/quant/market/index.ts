@@ -37,3 +37,14 @@ export function listMarketBar(query: MarketBarQuery): AxiosPromise<PageResult<Ma
 export function importMarketBar(data: MarketBarForm) {
   return request({ url: '/api/quant/market/bar/import', method: 'post', data });
 }
+
+// 分页查询每日盘口快照（PE/PB/换手率/股息率/总市值）
+export function listMarketSnapshot(query: {
+  pageNum: number;
+  pageSize: number;
+  instrumentId?: number | string;
+  tradeDateStart?: string;
+  tradeDateEnd?: string;
+}) {
+  return request({ url: '/api/quant/market/snapshot/list', method: 'get', params: query });
+}

@@ -9,6 +9,7 @@ import { useDict } from '@/composables/useDict';
 const { options: productTypeOptions, labelOf: productTypeLabel } = useDict('ProductType');
 // 标的状态：服务层采用 InstrumentIdentityStatus（补充规范 §3.2 误写 InstrumentStatus）
 const { options: statusOptions } = useDict('InstrumentIdentityStatus');
+const { labelOf: currencyLabel } = useDict('CurrencyCode');
 
 const loading = ref(false);
 const total = ref(0);
@@ -119,7 +120,9 @@ onMounted(getList);
         <template #default="scope">{{ productTypeLabel(scope.row.productType) }}</template>
       </el-table-column>
       <el-table-column prop="exchangeCode" label="交易所" width="100" />
-      <el-table-column prop="currency" label="币种" width="80" />
+      <el-table-column label="币种" width="80">
+        <template #default="scope">{{ currencyLabel(scope.row.currency) }}</template>
+      </el-table-column>
       <el-table-column prop="lotSize" label="最小单位" width="100" />
       <el-table-column prop="statusText" label="状态" width="80" />
       <el-table-column prop="listedDate" label="上市日期" width="110" />

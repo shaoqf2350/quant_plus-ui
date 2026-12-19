@@ -28,10 +28,10 @@ const { options: marketTypeOptions, labelOf: marketTypeLabel } = useDict('Market
 const { options: calendarLevelOptions } = useDict('CalendarLevel');
 const { options: calendarCodeOptions } = useDict('CalendarCodeCatalog');
 const { options: conflictStatusOptions } = useDict('CalendarConflictStatus');
-const { options: regionCodeOptions } = useDict('RegionCode');
-const { options: venueCodeOptions } = useDict('VenueCode');
-const { options: timezoneOptions } = useDict('MarketTimezone');
-const { options: currencyOptions } = useDict('CurrencyCode');
+const { options: regionCodeOptions, labelOf: regionCodeLabel } = useDict('RegionCode');
+const { options: venueCodeOptions, labelOf: venueCodeLabel } = useDict('VenueCode');
+const { options: timezoneOptions, labelOf: timezoneLabel } = useDict('MarketTimezone');
+const { options: currencyOptions, labelOf: currencyLabel } = useDict('CurrencyCode');
 
 // 日历下拉选项（避免手填数字 ID）
 const calendarDefOptions = ref<CalendarDefVO[]>([]);
@@ -359,10 +359,18 @@ onMounted(() => {
           <el-table-column label="市场类型" width="90">
             <template #default="scope">{{ marketTypeLabel(scope.row.marketType) }}</template>
           </el-table-column>
-          <el-table-column prop="regionCode" label="地区" width="70" />
-          <el-table-column prop="venueCode" label="交易场所" width="100" />
-          <el-table-column prop="timezone" label="时区" width="120" />
-          <el-table-column prop="currency" label="币种" width="80" />
+          <el-table-column label="地区" width="70">
+            <template #default="scope">{{ regionCodeLabel(scope.row.regionCode) }}</template>
+          </el-table-column>
+          <el-table-column label="交易场所" width="100">
+            <template #default="scope">{{ venueCodeLabel(scope.row.venueCode) }}</template>
+          </el-table-column>
+          <el-table-column label="时区" width="120">
+            <template #default="scope">{{ timezoneLabel(scope.row.timezone) }}</template>
+          </el-table-column>
+          <el-table-column label="币种" width="80">
+            <template #default="scope">{{ currencyLabel(scope.row.currency) }}</template>
+          </el-table-column>
           <el-table-column label="操作" width="210" fixed="right">
             <template #default="scope">
               <el-button v-hasPermi="['quant:calendar:import']" link type="primary" @click="handleDefEdit(scope.row)">修改</el-button>

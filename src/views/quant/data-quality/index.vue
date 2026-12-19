@@ -19,8 +19,8 @@ const activeTab = ref('quality');
 const { options: issueStatusOptions } = useDict('DataQualityIssueStatus');
 const { options: qualityStatusOptions } = useDict('DataQualityStatus');
 const { options: collectionStatusOptions } = useDict('CollectionTaskStatus');
-const { options: collectionTaskTypeOptions } = useDict('CollectionTaskType');
-const { options: subjectTypeOptions } = useDict('SubjectType');
+const { options: collectionTaskTypeOptions, labelOf: collectionTaskTypeLabel } = useDict('CollectionTaskType');
+const { options: subjectTypeOptions, labelOf: subjectTypeLabel } = useDict('SubjectType');
 
 // 数据源/来源组下拉（原始快照筛选，避免手填数字 ID）
 const dataSourceOptions = ref<DataSourceVO[]>([]);
@@ -311,7 +311,9 @@ onMounted(() => {
 
         <el-table v-loading="collectionLoading" :data="collectionList" border>
           <el-table-column prop="taskCode" label="任务编码" min-width="160" />
-          <el-table-column prop="taskType" label="类型" width="100" />
+          <el-table-column label="类型" width="100">
+            <template #default="scope">{{ collectionTaskTypeLabel(scope.row.taskType) }}</template>
+          </el-table-column>
           <el-table-column prop="statusText" label="状态" width="130" />
           <el-table-column prop="successScope" label="成功范围" min-width="140" show-overflow-tooltip />
           <el-table-column prop="failureScope" label="失败范围" min-width="140" show-overflow-tooltip />
@@ -350,7 +352,9 @@ onMounted(() => {
         </el-form>
 
         <el-table v-loading="pitLoading" :data="pitList" border>
-          <el-table-column prop="subjectType" label="对象类型" width="140" />
+          <el-table-column label="对象类型" width="140">
+            <template #default="scope">{{ subjectTypeLabel(scope.row.subjectType) }}</template>
+          </el-table-column>
           <el-table-column prop="subjectId" label="对象ID" width="140" />
           <el-table-column prop="snapshotVersion" label="快照版本" width="120" />
           <el-table-column prop="decisionTime" label="决策时点" width="170" />

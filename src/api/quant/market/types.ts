@@ -79,6 +79,8 @@ export interface MarketBarQuery {
   pageSize: number;
   instrumentId?: number | string;
   timeframe?: string;
+  keyword?: string;
+  marketDomain?: string;
   startTime?: string;
   endTime?: string;
 }

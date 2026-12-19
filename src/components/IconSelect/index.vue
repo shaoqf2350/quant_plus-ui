@@ -40,7 +40,6 @@
             :content="iconName"
             placement="bottom"
             effect="light"
-            :teleported="false"
             :enterable="false"
           >
             <li :class="['icon-item', { active: modelValue == iconName }]" @click="selectedIcon(iconName)">

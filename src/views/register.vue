@@ -2,8 +2,8 @@
   <div class="register">
     <div class="register-shell">
       <section class="register-brand">
-        <span class="brand-pill">Plus UI Workspace</span>
-        <h1 class="brand-title">企业级后台管理系统</h1>
+        <span class="brand-pill">{{ brandTitle }}</span>
+        <h1 class="brand-title">{{ title }}</h1>
         <p class="brand-desc">
           真正面向企业级的应用框架 组件化 模块化 轻耦合 高扩展 针对企业痛点 业界一流技术栈
           <br />
@@ -113,6 +113,7 @@ import { getCodeImg, register } from '@/api/login';
 import { RegisterForm } from '@/api/types';
 
 const title = import.meta.env.VITE_APP_TITLE;
+const brandTitle = import.meta.env.VITE_APP_LOGO_TITLE;
 const currentYear = new Date().getFullYear();
 const quickStats = [
   { label: '细粒度权限管理', value: '动态权限控制' },
